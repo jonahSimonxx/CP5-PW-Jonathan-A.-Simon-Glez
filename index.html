@@ -1,0 +1,63 @@
+<!---Hecha por Jonathan Ahmed Simón Glez-->
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="./styles.css">
+    <title>Estudiantes</title>
+</head>
+<body>
+    <section class="form_container">
+        <form @submit.prevent="agregarEstudiante">
+            <h1>Agregar Estudiante</h1>
+
+            <div class="form_input">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" maxlength="30" v-model="nuevoEstudiante.nombre" required>
+            </div>
+
+            <div class="form_input">
+                <label for="apellidos">Apellidos</label>
+                <input type="text" id="apellidos" maxlength="60" v-model="nuevoEstudiante.apellidos" required>
+            </div>
+
+            <div class="form_input">
+                <label for="ci">CI</label>
+                <input type="text" id="ci" v-model="nuevoEstudiante.ci" maxlength="11" required>
+            </div>
+
+            <div class="form_checkbox">
+                <label for="nuevo_ingreso">Nuevo ingreso</label>
+                <input type="checkbox" id="nuevo_ingreso" v-model="nuevoEstudiante.nuevoIngreso">
+            </div>
+            <button type="submit">Agregar Estudiante</button>
+        </form>
+    </section>
+
+    <section class="table_container">
+        <h1>Listado de Estudiantes</h1>
+        <div class="tableEstudiantes">
+            <table>
+                <thead>
+                    <th>Nombre</th>
+                    <th>Apellidos</th>
+                    <th>CI</th>
+                    <th>Es nuevo ingreso?</th>
+                </thead>
+                <tbody>
+                    <tr v-for="(estudiante, index) in estudiantes" :key="index">
+                        <td>{{ estudiante.nombre }}</td>
+                        <td>{{ estudiante.apellidos }}</td>
+                        <td>{{ estudiante.ci }}</td>
+                        <td>{{ estudiante.nuevoIngreso ? 'Sí' : 'No' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="./app.js"></script>
+</body>
+</html>
